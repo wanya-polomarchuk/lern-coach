@@ -1,0 +1,6 @@
+data/
+uebungen/
+__pycache__/
+client_secret*.json
+CLAUDE.local.md
+.DS_Store

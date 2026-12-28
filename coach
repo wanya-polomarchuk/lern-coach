@@ -1,0 +1,11 @@
+#!/bin/sh
+# Startet den Coach von überall. Aufruf: ./coach --help
+DIR="$(cd "$(dirname "$0")" && pwd)"
+# Das Python von macOS (3.9) ist zu alt, deshalb das erste passende ab 3.10 nehmen.
+for py in python3 /opt/anaconda3/bin/python3 /opt/homebrew/bin/python3; do
+    if command -v "$py" >/dev/null 2>&1 && "$py" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+        PYTHONPATH="$DIR" exec "$py" -m coachlib "$@"
+    fi
+done
+echo "Der Coach braucht Python 3.10 oder neuer (z. B.: brew install python)." >&2
+exit 1
